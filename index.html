@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Engine | The Logic-Based Choice Utility</title>
+    <meta name="description" content="Decision Engine: A brutalist-style web utility for logical decision making, life-time cost exchange, and fair mathematical splitting.">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Space Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Brutalist Design System */
+        :root {
+            --bg-color: #000000;
+            --text-color: #FFFFFF;
+            --accent-color: #00FF00;
+            --border-width: 2px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Mono', 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        .brutalist-border {
+            border: var(--border-width) solid var(--text-color);
+        }
+
+        .accent-text {
+            color: var(--accent-color);
+        }
+
+        .accent-border {
+            border-color: var(--accent-color);
+        }
+
+        /* Form Elements */
+        input, select, button {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: var(--border-width) solid var(--text-color);
+            padding: 10px;
+            border-radius: 0;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+        }
+
+        button {
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.1s ease;
+        }
+
+        button:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        /* Layout Components */
+        .module-container {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background-color: var(--bg-color);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: var(--border-width) solid var(--text-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            border: 2px solid #FFF;
+            height: 20px;
+            width: 10px;
+            background: var(--accent-color);
+            cursor: pointer;
+            margin-top: -8px;
+        }
+
+        /* Print Styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .brutalist-border {
+                border-color: #000000 !important;
+            }
+            .accent-text {
+                color: #000000 !important;
+                text-decoration: underline;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 md:p-8">
+    <!-- AdSpace Placeholder -->
+    <div id="adsense-top" class="w-full max-w-4xl mb-4 flex justify-center no-print">
+        <!-- PASTE ADSENSE CODE HERE -->
+    </div>
+
+    <!-- Top Bar -->
+    <header class="w-full max-w-4xl flex flex-col md:flex-row justify-between items-start md:items-center mb-8 brutalist-border p-4">
+        <div class="text-xl font-bold tracking-tighter">
+            DECISION ENGINE // SYSTEM V.1.0
+        </div>
+        <div class="flex flex-col md:flex-row gap-4 mt-4 md:mt-0 items-start md:items-center">
+            <div class="brutalist-border px-2 py-1 text-[10px] font-bold">
+                [DATA STATUS: <span class="accent-text">100% PRIVATE / LOCAL ONLY</span>]
+            </div>
+            <div id="utc-clock" class="text-[10px] font-mono">
+                UTC: 00:00:00
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl grid grid-cols-1 gap-4">
+        
+        <!-- Module 1: The Life-Time Exchange -->
+        <section class="module-container brutalist-border">
+            <h2 class="section-title">Tool 1: Life-Time Exchange</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label for="item-price" class="text-xs font-bold">ITEM PRICE ($)</label>
+                    <input type="number" id="item-price" placeholder="0.00" step="0.01" class="w-full">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="hourly-wage" class="text-xs font-bold">NET HOURLY WAGE ($)</label>
+                    <input type="number" id="hourly-wage" placeholder="0.00" step="0.01" class="w-full">
+                </div>
+            </div>
+            <div id="life-time-output" class="mt-6 p-4 bg-zinc-900 brutalist-border accent-border hidden">
+                <p class="text-[10px] uppercase mb-1">Calculation Result:</p>
+                <p class="text-lg font-bold" id="life-time-text">This costs 0.00 hours of your life. That is 0.00 full work days.</p>
+            </div>
+        </section>
+
+        <!-- Module 2: The Bayesian Oracle -->
+        <section class="module-container brutalist-border">
+            <h2 class="section-title">Tool 2: The Logic Score (Should I?)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between">
+                            <label for="prior-prob" class="text-xs font-bold uppercase">Prior Probability (%)</label>
+                            <span id="prior-val" class="accent-text font-bold">50%</span>
+                        </div>
+                        <input type="range" id="prior-prob" min="0" max="100" value="50">
+                        <p class="text-[9px] text-zinc-400 uppercase">Base likelihood of success before new data.</p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between">
+                            <label for="evidence-strength" class="text-xs font-bold uppercase">Evidence Strength (%)</label>
+                            <span id="evidence-val" class="accent-text font-bold">50%</span>
+                        </div>
+                        <input type="range" id="evidence-strength" min="0" max="100" value="50">
+                        <p class="text-[9px] text-zinc-400 uppercase">How strongly the new info supports the case.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center items-center brutalist-border p-6 bg-zinc-900">
+                    <p class="text-[10px] uppercase mb-2">Logic Score</p>
+                    <div class="text-6xl font-bold accent-text" id="logic-score-display">50%</div>
+                    <p class="text-[10px] mt-4 text-center font-bold uppercase tracking-widest" id="logic-verdict">NEUTRAL PROBABILITY</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 3: The Fairness Engine -->
+        <section class="module-container brutalist-border">
+            <h2 class="section-title">Tool 3: The Fairness Engine</h2>
+            <div class="flex flex-col gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label for="total-amount" class="text-xs font-bold">TOTAL AMOUNT ($)</label>
+                        <input type="number" id="total-amount" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="party-count" class="text-xs font-bold">NUMBER OF PARTIES</label>
+                        <input type="number" id="party-count" value="2" min="1" max="12">
+                    </div>
+                </div>
+                
+                <div id="parties-container" class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b-2 border-white">
+                                <th class="p-2 text-[10px] uppercase font-bold">Party</th>
+                                <th class="p-2 text-[10px] uppercase font-bold">Ratio (Weight)</th>
+                                <th class="p-2 text-[10px] uppercase font-bold">Calculated Split</th>
+                            </tr>
+                        </thead>
+                        <tbody id="parties-body">
+                            <!-- Dynamic rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actions -->
+        <div class="flex justify-center mb-12 no-print">
+            <button onclick="window.print()" class="px-12 py-4 brutalist-border hover:bg-white hover:text-black">
+                [EXPORT TO SYSTEM]
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl brutalist-border p-6 mb-12 text-[10px] leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h3 class="font-bold uppercase mb-3 border-b border-zinc-700 pb-1">Privacy Policy</h3>
+                <p>We do not store your data on our servers. All calculations happen locally on your device using browser localStorage. We use Google AdSense, which may use cookies for personalized ads.</p>
+            </div>
+            <div>
+                <h3 class="font-bold uppercase mb-3 border-b border-zinc-700 pb-1">Terms of Service</h3>
+                <p>This tool is for educational and logical purposes only. We are not responsible for any life decisions made using the math provided. This is a mathematical tool, not financial or legal advice.</p>
+            </div>
+        </div>
+        <div class="mt-8 pt-4 border-t border-zinc-800 text-center text-zinc-500 uppercase tracking-widest">
+            &copy; 2026 DECISION ENGINE // NO RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * DECISION ENGINE - CORE LOGIC
+         */
+
+        // 1. UTC Clock Implementation
+        function updateClock() {
+            const now = new Date();
+            const utc = now.toISOString().split('T')[1].split('.')[0];
+            document.getElementById('utc-clock').textContent = `UTC: ${utc}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. Persistence Logic (localStorage)
+        const wageInput = document.getElementById('hourly-wage');
+        const savedWage = localStorage.getItem('decision_engine_hourly_wage');
+        
+        if (savedWage) {
+            wageInput.value = savedWage;
+        }
+
+        wageInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            localStorage.setItem('decision_engine_hourly_wage', val);
+            calculateLifeTime();
+        });
+
+        // 3. Tool 1: Life-Time Exchange
+        const priceInput = document.getElementById('item-price');
+        const lifeTimeOutput = document.getElementById('life-time-output');
+        const lifeTimeText = document.getElementById('life-time-text');
+
+        function calculateLifeTime() {
+            const price = parseFloat(priceInput.value) || 0;
+            const wage = parseFloat(wageInput.value) || 0;
+
+            if (price > 0 && wage > 0) {
+                const hours = price / wage;
+                const days = hours / 8; // Standard 8-hour work day
+                lifeTimeText.innerHTML = `This costs <span class="accent-text">${hours.toFixed(2)}</span> hours of your life. That is <span class="accent-text">${days.toFixed(2)}</span> full work days.`;
+                lifeTimeOutput.classList.remove('hidden');
+            } else {
+                lifeTimeOutput.classList.add('hidden');
+            }
+        }
+        priceInput.addEventListener('input', calculateLifeTime);
+
+        // 4. Tool 2: Bayesian Logic
+        const priorInput = document.getElementById('prior-prob');
+        const evidenceInput = document.getElementById('evidence-strength');
+        const priorVal = document.getElementById('prior-val');
+        const evidenceVal = document.getElementById('evidence-val');
+        const scoreDisplay = document.getElementById('logic-score-display');
+        const verdictDisplay = document.getElementById('logic-verdict');
+
+        function calculateBayes() {
+            const pA = parseInt(priorInput.value) / 100;
+            const pBA = parseInt(evidenceInput.value) / 100;
+            
+            // Bayesian Update: P(A|B) = (P(B|A) * P(A)) / [P(B|A) * P(A) + P(B|not A) * P(not A)]
+            const pNotA = 1 - pA;
+            const pBNotA = 1 - pBA;
+            
+            const numerator = pBA * pA;
+            const denominator = (pBA * pA) + (pBNotA * pNotA);
+            
+            let result = 0;
+            if (denominator !== 0) {
+                result = (numerator / denominator) * 100;
+            }
+
+            priorVal.textContent = `${priorInput.value}%`;
+            evidenceVal.textContent = `${evidenceInput.value}%`;
+            scoreDisplay.textContent = `${Math.round(result)}%`;
+
+            // Verdict Logic
+            if (result > 85) {
+                verdictDisplay.textContent = "CRITICAL PROBABILITY: PROCEED";
+                verdictDisplay.className = "text-[10px] mt-4 text-center font-bold uppercase tracking-widest accent-text";
+            } else if (result > 60) {
+                verdictDisplay.textContent = "HIGH LOGICAL PROBABILITY";
+                verdictDisplay.className = "text-[10px] mt-4 text-center font-bold uppercase tracking-widest accent-text";
+            } else if (result > 40) {
+                verdictDisplay.textContent = "NEUTRAL PROBABILITY";
+                verdictDisplay.className = "text-[10px] mt-4 text-center font-bold uppercase tracking-widest text-white";
+            } else {
+                verdictDisplay.textContent = "LOW LOGICAL PROBABILITY: ABORT";
+                verdictDisplay.className = "text-[10px] mt-4 text-center font-bold uppercase tracking-widest text-red-500";
+            }
+        }
+
+        priorInput.addEventListener('input', calculateBayes);
+        evidenceInput.addEventListener('input', calculateBayes);
+
+        // 5. Tool 3: Fairness Engine
+        const totalAmountInput = document.getElementById('total-amount');
+        const partyCountInput = document.getElementById('party-count');
+        const partiesBody = document.getElementById('parties-body');
+
+        function updateParties() {
+            let count = parseInt(partyCountInput.value) || 1;
+            if (count > 12) count = 12; // UI Limit
+            
+            const currentRows = partiesBody.querySelectorAll('tr').length;
+
+            if (count > currentRows) {
+                for (let i = currentRows + 1; i <= count; i++) {
+                    const row = document.createElement('tr');
+                    row.className = "border-b border-zinc-800";
+                    row.innerHTML = `
+                        <td class="p-2 text-[10px] font-bold">PARTY ${i}</td>
+                        <td class="p-2"><input type="number" class="party-ratio w-24 text-xs" value="1" min="0" step="0.1"></td>
+                        <td class="p-2 text-xs font-bold accent-text party-result">$0.00</td>
+                    `;
+                    partiesBody.appendChild(row);
+                }
+            } else if (count < currentRows) {
+                for (let i = currentRows; i > count; i--) {
+                    partiesBody.removeChild(partiesBody.lastChild);
+                }
+            }
+            
+            // Re-attach listeners to all ratio inputs
+            document.querySelectorAll('.party-ratio').forEach(input => {
+                input.removeEventListener('input', calculateFairness);
+                input.addEventListener('input', calculateFairness);
+            });
+            
+            calculateFairness();
+        }
+
+        function calculateFairness() {
+            const total = parseFloat(totalAmountInput.value) || 0;
+            const ratioInputs = document.querySelectorAll('.party-ratio');
+            const ratios = Array.from(ratioInputs).map(input => parseFloat(input.value) || 0);
+            const totalRatio = ratios.reduce((a, b) => a + b, 0);
+            const results = document.querySelectorAll('.party-result');
+
+            ratios.forEach((ratio, i) => {
+                const share = totalRatio > 0 ? (ratio / totalRatio) * total : 0;
+                results[i].textContent = `$${share.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            });
+        }
+
+        totalAmountInput.addEventListener('input', calculateFairness);
+        partyCountInput.addEventListener('input', updateParties);
+
+        // 6. Initialization
+        window.onload = () => {
+            updateParties();
+            calculateBayes();
+            if (wageInput.value) calculateLifeTime();
+        };
+    </script>
+</body>
+          </html>
+  
